@@ -33,7 +33,11 @@
     "typescript": "^5"
   },
   "browserslist": [
-    "defaults and supports es6-module",
-    "maintained node versions"
+    "chrome >= 105",
+    "edge >= 105",
+    "firefox >= 105",
+    "safari >= 15.4",
+    "not dead",
+    "not op_mini all"
   ]
 }

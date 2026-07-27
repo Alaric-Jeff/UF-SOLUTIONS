@@ -4,17 +4,22 @@ import { Mail, Phone, MapPin } from "lucide-react";
 /**
  * NOTES
  * -----------------------------------------------------------
- * - Plain Server Component — no "use client" needed since nothing here
+ * - Plain Server Component -- no "use client" needed since nothing here
  *   uses hooks or event handlers.
  * - Internal links use next/link (Link) for client-side navigation;
  *   external/social links and contact links use plain <a> tags.
  * - Every link uses descriptive text (service names, page names) instead
- *   of generic text like "Read More" or "Click Here" — this is what
+ *   of generic text like "Read More" or "Click Here" -- this is what
  *   search engines and screen readers use to understand where a link
  *   goes, and was flagged as a fix in a prior SEO audit.
  * - Social icons (LinkedIn, Twitter/X, GitHub) are hand-rolled inline SVGs
- *   rather than lucide-react imports — recent lucide-react versions
+ *   rather than lucide-react imports -- recent lucide-react versions
  *   dropped brand/logo icons, so importing them by name breaks the build.
+ * - Muted footer text (section headings, copyright, disclaimer) uses
+ *   white/60 and white/50 instead of white/40 and white/30 -- the lower
+ *   opacities failed WCAG AA contrast (~3.8:1 / ~2.9:1) against the
+ *   #0b1120 background per a Lighthouse a11y audit; these pass at ~6.2:1
+ *   and ~5.3:1 respectively while keeping the same visual hierarchy.
  * - TODO: replace the placeholder logo mark below with your real logo
  *   (an <Image> from next/image, or an inline SVG).
  * - TODO: replace EMAIL / PHONE / ADDRESS and the social URLs with your
@@ -71,8 +76,8 @@ function GithubIcon({ size = 16, ...props }) {
 }
 
 const SITE_NAME = "UF Software Solutions PH";
-const EMAIL = "ufsoftwaresolutions@gmail.com"; 
-const PHONE = "+1 (555) 123-4567"; 
+const EMAIL = "ufsoftwaresolutions@gmail.com";
+const PHONE = "+1 (555) 123-4567";
 const ADDRESS = "Bagumbong, Caloocan City, Casa Asuncion brgy 171";
 
 const SOCIAL_LINKS = [
@@ -102,7 +107,7 @@ const LEGAL_LINKS = [
 
 function FooterHeading({ children }) {
   return (
-    <h2 className="text-xs font-bold uppercase tracking-widest text-white/40 mb-5">
+    <h2 className="text-xs font-bold uppercase tracking-widest text-white/60 mb-5">
       {children}
     </h2>
   );
@@ -115,17 +120,17 @@ export default function Footer() {
     <footer className="bg-[#0b1120] border-t border-white/10 text-white">
       <div className="max-w-7xl mx-auto px-6 md:px-8 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          {/* COLUMN 1 — Logo, description, contact, social */}
+          {/* COLUMN 1 -- Logo, description, contact, social */}
           <div className="sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
               aria-label={`${SITE_NAME} home`}
               className="inline-flex items-center gap-2 mb-4"
             >
-              {/* Placeholder logo mark — swap for a real logo/SVG */}
+              {/* Placeholder logo mark -- swap for a real logo/SVG */}
               <span
                 aria-hidden="true"
-                className="w-9 h-9 rounded-lg bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center font-extrabold text-sm"
+                className="w-9 h-9 rounded-lg bg-(--accent)/15 text-accent flex items-center justify-center font-extrabold text-sm"
               >
                 {SITE_NAME.charAt(0)}
               </span>
@@ -142,7 +147,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${EMAIL}`}
-                  className="inline-flex items-center gap-2.5 text-sm text-white/60 hover:text-[var(--accent)] transition-colors"
+                  className="inline-flex items-center gap-2.5 text-sm text-white/60 hover:text-accent transition-colors"
                 >
                   <Mail size={15} aria-hidden="true" className="shrink-0 text-white/40" />
                   <span>{EMAIL}</span>
@@ -151,7 +156,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`tel:${PHONE.replace(/[^+\d]/g, "")}`}
-                  className="inline-flex items-center gap-2.5 text-sm text-white/60 hover:text-[var(--accent)] transition-colors"
+                  className="inline-flex items-center gap-2.5 text-sm text-white/60 hover:text-accent transition-colors"
                 >
                   <Phone size={15} aria-hidden="true" className="shrink-0 text-white/40" />
                   <span>{PHONE}</span>
@@ -180,7 +185,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* COLUMN 2 — Services */}
+          {/* COLUMN 2 -- Services */}
           <nav aria-label="Services">
             <FooterHeading>Services</FooterHeading>
             <ul className="space-y-3">
@@ -188,7 +193,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/60 hover:text-[var(--accent)] transition-colors"
+                    className="text-sm text-white/60 hover:text-accent transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -197,7 +202,7 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* COLUMN 3 — Resources */}
+          {/* COLUMN 3 -- Resources */}
           <nav aria-label="Resources">
             <FooterHeading>Resources</FooterHeading>
             <ul className="space-y-3">
@@ -205,7 +210,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/60 hover:text-[var(--accent)] transition-colors"
+                    className="text-sm text-white/60 hover:text-accent transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -214,7 +219,7 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* COLUMN 4 — Legal */}
+          {/* COLUMN 4 -- Legal */}
           <nav aria-label="Legal">
             <FooterHeading>Legal</FooterHeading>
             <ul className="space-y-3">
@@ -222,7 +227,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/60 hover:text-[var(--accent)] transition-colors"
+                    className="text-sm text-white/60 hover:text-accent transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -232,12 +237,12 @@ export default function Footer() {
           </nav>
         </div>
 
-        {/* BOTTOM ROW — Copyright & disclaimer */}
+        {/* BOTTOM ROW -- Copyright & disclaimer */}
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <p className="text-xs text-white/40">
-            © {year} {SITE_NAME}. All rights reserved.
+          <p className="text-xs text-white/60">
+            &copy; {year} {SITE_NAME}. All rights reserved.
           </p>
-          <p className="text-xs text-white/30">
+          <p className="text-xs text-white/50">
             Information subject to change without notice.
           </p>
         </div>
