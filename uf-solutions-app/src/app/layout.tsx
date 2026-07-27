@@ -100,13 +100,13 @@ export default async function RootLayout({
 }>) {
   const headerList = await headers();
 
-  // Read back the nonce set by middleware for this request. Not consumed
+  // Read back the nonce set by proxy for this request. Not consumed
   // anywhere yet — application-level JSON-LD <script> tags don't need it,
   // since CSP's script-src only governs executable script (JS/module/
   // importmap), not application/ld+json. This becomes required the moment
   // you add a next/script component or a hand-written *executable* inline
   // <script>: pass it as `nonce={nonce}` on that element so it's allowed
-  // to run under the CSP set in middleware.ts.
+  // to run under the CSP set in proxy.ts.
   const nonce = headerList.get("x-nonce") || undefined;
   void nonce; // silence no-unused-vars until the above applies
 

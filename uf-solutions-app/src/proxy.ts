@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const isDev = process.env.NODE_ENV === "development";
   const isStudio = request.nextUrl.pathname.startsWith("/studio");
@@ -24,7 +24,7 @@ export function middleware(request: NextRequest) {
       default-src 'self';
       script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https: 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""};
       style-src 'self' 'unsafe-inline';
-      img-src 'self' blob: data: https://cdn.sanity.io https://*.gstatic.com https://*.googleapis.com;
+      img-src 'self' blob: data: https://cdn.sanity.io https://*.gstatic.com https://*.googleapis.com https://ui-avatars.com;
       connect-src 'self' https://*.sanity.io https://*.apicdn.sanity.io wss://*.sanity.io;
       font-src 'self' data: https://fonts.gstatic.com;
       object-src 'none';
